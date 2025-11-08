@@ -15,8 +15,12 @@ import os
 
 from dotenv import load_dotenv
 load_dotenv()
-
-os.environ['HF_TOKEN']=os.getenv("HF_TOKEN")
+hf_token = os.getenv("HF_TOKEN")
+if not hf_token:
+    st.warning("⚠️ Hugging Face token not found. Please set it in Streamlit Secrets or .env file.")
+else:
+    os.environ["HF_TOKEN"] = hf_token
+    
 embeddings=HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
 
@@ -125,6 +129,7 @@ if api_key:
             st.write("Chat History:", session_history.messages)
 else:
     st.warning("Please enter the GRoq API Key")
+
 
 
 
